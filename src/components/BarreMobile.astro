@@ -1,0 +1,19 @@
+---
+// Barre d'action collée en bas de l'écran sur téléphone : c'est elle qui génère la plupart des appels.
+import type { Client } from '../lib/clients';
+import { telHref, waHref } from '../lib/clients';
+interface Props { c: Client }
+const { c } = Astro.props;
+---
+<div class="barre">
+  <a class="btn btn-appel" href={telHref(c)}>Appeler</a>
+  <a class="btn btn-wa" href={waHref(c)}>WhatsApp</a>
+  <a class="btn btn-ligne" href="#devis">Devis</a>
+</div>
+<style>
+  .barre{display:none}
+  @media(max-width:720px){
+    .barre{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+    .btn{padding:0 8px;font-size:15px}
+  }
+</style>

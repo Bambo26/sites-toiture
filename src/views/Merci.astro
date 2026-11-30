@@ -1,0 +1,12 @@
+---
+import type { Client } from '../lib/clients';
+import { telHref } from '../lib/clients';
+import PageSimple from './PageSimple.astro';
+interface Props { c: Client; base?: string }
+const { c, base } = Astro.props;
+---
+<PageSimple c={c} base={base} titre="Demande bien reçue" description="Votre demande de devis a été envoyée.">
+  <p style="margin-top:16px">Merci. {c.nom} vous rappelle sous 24 h ouvrées pour fixer la visite.</p>
+  <p>Pour une fuite en cours, appelez directement le <a href={telHref(c)}><b>{c.telAffiche}</b></a>.</p>
+  <p><a class="btn btn-appel" href={`${base ?? ''}/`}>Retour à l'accueil</a></p>
+</PageSimple>

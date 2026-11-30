@@ -1,0 +1,39 @@
+---
+// Avant / après. Sans photo renseignée, un visuel de toiture illustre l'emplacement (mode maquette).
+import type { Client } from '../lib/clients';
+import { tuiles } from './Tuiles';
+interface Props { c: Client }
+const { c } = Astro.props;
+const visuel = (abime: boolean, graine: number) => `<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="${abime ? '#c9cfd4' : '#bfe0f2'}"/><polygon points="0,200 0,70 300,20 300,200" fill="#6e4a3a"/>${tuiles(0, 16, 300, 10, 26, 22, abime, graine)}<polygon points="0,0 300,0 300,20 0,70" fill="${abime ? '#c9cfd4' : '#bfe0f2'}"/>${abime ? '<path d="M210 60 l20 30 l-14 4 l18 30" stroke="#3a3a3a" stroke-width="3" fill="none"/>' : '<rect x="0" y="190" width="300" height="10" fill="#5f6f7c"/>'}</svg>`;
+const sansPhoto = c.realisations.some((r) => !r.avant || !r.apres);
+---
+{c.realisations.length > 0 && (
+  <section class="band panel" id="realisations">
+    <div class="wrap">
+      <h2>Avant, après : quelques chantiers</h2>
+      <p class="sub">Des chantiers récents dans le secteur, photographiés avant et après intervention.</p>
+      <div class="grid3">
+        {c.realisations.map((r, i) => (
+          <figure>
+            <div class="ba">
+              <div>{r.avant ? <img src={r.avant} alt={`${r.titre}, avant travaux`} loading="lazy" /> : <Fragment set:html={visuel(true, 1234567 + i * 999)} />}<span class="tag">Avant</span></div>
+              <div>{r.apres ? <img src={r.apres} alt={`${r.titre}, après travaux`} loading="lazy" /> : <Fragment set:html={visuel(false, 7654321 + i * 999)} />}<span class="tag apres">Après</span></div>
+            </div>
+            <figcaption><b>{r.titre}</b><small>{r.lieu}{r.duree && ` · ${r.duree}`}</small></figcaption>
+          </figure>
+        ))}
+      </div>
+      {sansPhoto && c.maquette && <p class="note">Illustrations de démonstration : les vraies photos de chantier prennent leur place.</p>}
+    </div>
+  </section>
+)}
+<style>
+  figure{margin:0;border-radius:10px;overflow:hidden;background:var(--bg)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+  .ba div{position:relative;aspect-ratio:3/2}
+  .ba img,.ba :global(svg){width:100%;height:100%;object-fit:cover;display:block}
+  .tag{position:absolute;left:8px;top:8px;background:rgba(23,32,42,.85);color:#fff;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px}
+  .apres{background:var(--terra)}
+  figcaption{padding:14px 16px}
+  figcaption small{color:var(--soft);display:block}
+</style>

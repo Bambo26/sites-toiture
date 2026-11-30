@@ -1,0 +1,61 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '../styles/global.css';
+import type { Client } from '../lib/clients';
+
+interface Props {
+  c: Client;
+  titre: string;
+  description: string;
+  /** préfixe des liens internes : '' en production, '/demo/<slug>' pour un aperçu */
+  base?: string;
+  /** données structurées LocalBusiness (page d'accueil seulement) */
+  jsonLd?: boolean;
+}
+const { c, titre, description, base = '', jsonLd = false } = Astro.props;
+const url = `https://${c.domaine}${Astro.url.pathname.replace(base, '') || '/'}`;
+const noindex = c.maquette || base !== '';
+
+// Schema.org : pas d'aggregateRating (Google ignore les avis auto-déclarés d'une entreprise sur son propre site).
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'RoofingContractor',
+  name: c.nom,
+  url: `https://${c.domaine}/`,
+  telephone: c.telLien,
+  email: c.email,
+  address: { '@type': 'PostalAddress', streetAddress: c.adresse, postalCode: c.codePostal, addressLocality: c.ville, addressCountry: 'FR' },
+  areaServed: c.zones.map((z) => ({ '@type': 'City', name: z })),
+  ...(c.anneeCreation ? { foundingDate: String(c.anneeCreation) } : {}),
+};
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titre}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:title" content={titre} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  {c.photoHero && <meta property="og:image" content={`https://${c.domaine}${c.photoHero}`} />}
+  <meta name="theme-color" content={c.couleur} />
+  <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="${c.couleur}"/><path d="M10 36 32 16l22 20" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/></svg>`)}`} />
+  <style set:html={`:root{--terra:${c.couleur}}`}></style>
+  {jsonLd && !noindex && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</head>
+<body>
+  {c.maquette && (
+    <div class="maquette">Maquette préparée par Joé, indépendant à Arles. Rien n'est publié, les contenus sont des exemples.</div>
+  )}
+  <slot />
+</body>
+</html>

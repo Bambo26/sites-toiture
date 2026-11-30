@@ -1,0 +1,20 @@
+---
+import type { Client } from '../lib/clients';
+import { telHref } from '../lib/clients';
+interface Props { c: Client; base: string }
+const { c, base } = Astro.props;
+---
+<footer class="band">
+  <div class="wrap cols">
+    <div><b>{c.nom}</b><p>{c.metiers} à {c.ville}</p></div>
+    <div><p>{c.adresse}<br />Tél. <a href={telHref(c)}>{c.telAffiche}</a><br /><a href={`mailto:${c.email}`}>{c.email}</a><br />{c.horaires}</p></div>
+    <div><p><a href={`${base}/mentions-legales/`}>Mentions légales</a> · <a href={`${base}/confidentialite/`}>Confidentialité</a><br />Site réalisé par Joé, Arles</p></div>
+  </div>
+</footer>
+<style>
+  footer{background:var(--ink);color:#fff;padding-bottom:96px}
+  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  b{font:800 24px "Barlow Condensed",sans-serif}
+  p{opacity:.85;font-size:15px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+</style>

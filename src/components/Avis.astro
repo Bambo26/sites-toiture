@@ -1,0 +1,40 @@
+---
+// Avis clients. Règle : uniquement des avis réels (copiés depuis Google avec leur auteur), jamais inventés.
+// En mode maquette, les avis de la fiche sont présentés comme des exemples de mise en page.
+import type { Client } from '../lib/clients';
+interface Props { c: Client }
+const { c } = Astro.props;
+const afficher = c.avis.length > 0 || c.noteGoogle;
+---
+{afficher && (
+  <section class="band panel" id="avis">
+    <div class="wrap">
+      {c.noteGoogle && (
+        <div class="score">
+          <b>{c.noteGoogle}</b>
+          <div><div class="etoiles" aria-hidden="true">★★★★★</div><small>{c.nbAvisGoogle} avis Google</small></div>
+          {c.lienAvisGoogle && <a class="btn btn-ligne" href={c.lienAvisGoogle} rel="noopener" target="_blank">Lire les avis sur Google</a>}
+        </div>
+      )}
+      <h2>Ce que disent les clients</h2>
+      <div class="grid3">
+        {c.avis.map((a) => (
+          <blockquote>
+            <div class="etoiles" aria-hidden="true">★★★★★</div>
+            <p>{a.texte}</p>
+            <small>{a.auteur}{c.maquette ? ' · exemple' : ' · avis Google'}</small>
+          </blockquote>
+        ))}
+      </div>
+      {c.maquette && <p class="note">Exemples de mise en page : sur le site, ce sont les avis Google de l'entreprise, affichés tels quels.</p>}
+    </div>
+  </section>
+)}
+<style>
+  .band{padding-top:clamp(36px,5vw,72px)}
+  .score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .score b{font:800 52px/1 "Barlow Condensed",sans-serif}
+  .etoiles{color:var(--sun);font-size:20px;letter-spacing:2px}
+  blockquote{margin:0;background:var(--bg);border-radius:10px;padding:22px;display:grid;gap:10px;align-content:start}
+  small{color:var(--soft)}
+</style>

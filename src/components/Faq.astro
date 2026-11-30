@@ -1,0 +1,19 @@
+---
+import type { Client } from '../lib/clients';
+interface Props { c: Client }
+const { c } = Astro.props;
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.r } })) };
+---
+<section class="band">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <div class="liste">{c.faq.map((x) => <details><summary>{x.q}</summary><p>{x.r}</p></details>)}</div>
+  </div>
+  {!c.maquette && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+</section>
+<style>
+  .liste{margin-top:12px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}
+  details p{margin-top:8px;color:var(--soft);max-width:60em}
+</style>

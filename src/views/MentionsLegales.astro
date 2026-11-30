@@ -1,0 +1,22 @@
+---
+import type { Client } from '../lib/clients';
+import { hebergeur } from '../lib/hebergeur';
+import PageSimple from './PageSimple.astro';
+interface Props { c: Client; base?: string }
+const { c, base } = Astro.props;
+const l = c.legal;
+---
+<PageSimple c={c} base={base} titre="Mentions légales" description={`Mentions légales du site de ${c.nom}.`}>
+  <h2>Éditeur du site</h2>
+  <p>{l.raisonSociale}, {l.forme}<br />{c.adresse}<br />SIRET : {l.siret}<br />Téléphone : {c.telAffiche}<br />E-mail : <a href={`mailto:${c.email}`}>{c.email}</a></p>
+  <p>Directeur de la publication : {l.directeurPublication}</p>
+  <p>Assurance responsabilité civile décennale : {l.assureurDecennale}. Zone couverte : France.</p>
+  <h2>Hébergeur</h2>
+  <p>{hebergeur.nom}<br />{hebergeur.adresse}<br /><a href={hebergeur.site}>{hebergeur.site}</a></p>
+  <h2>Conception</h2>
+  <p>Site conçu et réalisé par Joé Lamiri, Arles.</p>
+  <h2>Propriété des contenus</h2>
+  <p>Textes et photographies appartiennent à {l.raisonSociale}. Toute reproduction sans autorisation est interdite.</p>
+  <h2>Données personnelles</h2>
+  <p>Voir la page <a href={`${base ?? ''}/confidentialite/`}>Confidentialité</a>. Ce site n'utilise aucun cookie de mesure d'audience ni de publicité.</p>
+</PageSimple>

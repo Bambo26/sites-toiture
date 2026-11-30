@@ -1,0 +1,46 @@
+---
+import type { Client } from '../lib/clients';
+import { telHref, waHref } from '../lib/clients';
+import Pictos from './Pictos.astro';
+import SceneToiture from './SceneToiture.astro';
+interface Props { c: Client }
+const { c } = Astro.props;
+const confiance = ['Assurance décennale', 'Devis gratuit', "Bâchage d'urgence", c.legal.rge ? 'Certifié RGE' : '', c.anneeCreation ? `Artisan depuis ${c.anneeCreation}` : ''].filter(Boolean);
+---
+<header class="band hero">
+  <div class="wrap">
+    <div class="haut">
+      <div>
+        <h1>{c.activite} à {c.ville}, {c.accroche}</h1>
+        <p class="intro">{c.intro}</p>
+        <div class="confiance">{confiance.map((t) => <span>{t}</span>)}</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-appel" href={telHref(c)}><Pictos nom="tel" />Appeler</a>
+        <a class="btn btn-wa" href={waHref(c, `Bonjour, je souhaite un devis pour ma toiture à `)}><Pictos nom="wa" />WhatsApp</a>
+        <a class="btn btn-ligne" href="#devis">Demander un devis</a>
+        <p>Ou directement au <a class="num" href={telHref(c)}>{c.telAffiche}</a></p>
+      </div>
+    </div>
+    <div class="scene">
+      {c.photoHero
+        ? <img src={c.photoHero} alt={`Chantier de toiture réalisé par ${c.nom}`} loading="eager" />
+        : <SceneToiture />}
+    </div>
+  </div>
+</header>
+<style>
+  .hero{background:var(--terra);color:#fff;padding-bottom:0}
+  .haut{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+  .intro{font-size:19px;max-width:34em;margin-top:14px;color:#fff3ec}
+  .confiance{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-weight:600;font-size:15px}
+  .confiance span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .actions .btn-ligne{color:#fff}
+  .actions p{width:100%;font-size:15px}
+  .num{font:800 30px "Barlow Condensed",sans-serif;white-space:nowrap;text-decoration:none}
+  .scene{position:relative;height:clamp(220px,30vw,380px);margin-top:32px;margin-inline:calc(-1*max(5vw,16px))}
+  .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media(max-width:720px){.haut{grid-template-columns:1fr}}
+  @media(max-width:560px){.actions{display:none}}
+</style>

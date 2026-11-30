@@ -1,0 +1,70 @@
+{
+  "slug": "atelier-veyrac",
+  "maquette": true,
+
+  "nom": "Atelier Veyrac Rénovation",
+  "initiales": "AV",
+  "activite": "Couvreur",
+  "metiers": "Couvreur, zingueur",
+  "ville": "Arles",
+  "codePostal": "13200",
+  "adresse": "Zone artisanale, 13200 Arles",
+  "domaine": "atelier-veyrac.fr",
+
+  "telAffiche": "04 90 00 00 00",
+  "telLien": "+33490000000",
+  "whatsapp": "33600000000",
+  "email": "contact@atelier-veyrac.fr",
+  "horaires": "Du lundi au vendredi, 7 h 30 à 18 h",
+
+  "couleur": "#c4512a",
+  "logo": "",
+  "photoHero": "",
+
+  "accroche": "toiture refaite ou réparée sans mauvaise surprise",
+  "intro": "Réfection en tuiles canal, recherche de fuite, zinguerie et isolation. Devis gratuit sur place sous 48 h, prix ferme avant travaux.",
+  "anneeCreation": 2009,
+  "rayonKm": 30,
+
+  "legal": {
+    "raisonSociale": "Atelier Veyrac Rénovation",
+    "forme": "Entreprise individuelle",
+    "siret": "000 000 000 00000",
+    "directeurPublication": "Jean Veyrac",
+    "assureurDecennale": "Exemple Assurances",
+    "rge": false
+  },
+
+  "services": [
+    { "icone": "toit", "titre": "Réfection de toiture", "texte": "Dépose, liteaux, écran sous-toiture et repose en tuiles canal de récupération ou neuves." },
+    { "icone": "urgence", "titre": "Urgence fuite et bâchage", "texte": "Après un coup de mistral ou un orage, mise hors d'eau rapide en attendant la réparation.", "urgent": true },
+    { "icone": "goutte", "titre": "Recherche de fuite", "texte": "Tuiles cassées, faîtage, solin de cheminée : on trouve l'origine avant de toucher au reste." },
+    { "icone": "gouttiere", "titre": "Zinguerie et gouttières", "texte": "Gouttières zinc ou alu, descentes, noues et solins remis à neuf." },
+    { "icone": "isolation", "titre": "Isolation des combles", "texte": "Isolation sous toiture ou en combles perdus pour un étage moins chaud l'été." },
+    { "icone": "mousse", "titre": "Démoussage et entretien", "texte": "Nettoyage, traitement et remplacement des tuiles abîmées tous les quelques ans." }
+  ],
+
+  "zones": ["Arles", "Tarascon", "Beaucaire", "Saint-Martin-de-Crau", "Fontvieille", "Saint-Rémy-de-Provence", "Raphèle-lès-Arles", "Salin-de-Giraud", "Saintes-Maries-de-la-Mer", "Maussane-les-Alpilles", "Mouriès", "Bellegarde"],
+
+  "realisations": [
+    { "titre": "Réfection complète, tuiles canal", "lieu": "Mas à Saint-Martin-de-Crau", "duree": "6 jours", "avant": "", "apres": "" },
+    { "titre": "Faîtage et solins refaits après fuite", "lieu": "Maison de village à Arles", "duree": "2 jours", "avant": "", "apres": "" },
+    { "titre": "Démoussage et tuiles remplacées", "lieu": "Villa à Fontvieille", "duree": "1 jour", "avant": "", "apres": "" }
+  ],
+
+  "noteGoogle": "4,9",
+  "nbAvisGoogle": 37,
+  "lienAvisGoogle": "",
+  "avis": [
+    { "texte": "Fuite trouvée en une matinée, devis clair, travaux faits la semaine suivante. Rien à redire.", "auteur": "Client à Arles" },
+    { "texte": "Intervention le lendemain du coup de mistral pour bâcher, puis réparation propre.", "auteur": "Client à Tarascon" },
+    { "texte": "Toiture refaite avec nos anciennes tuiles, le résultat garde le cachet de la maison.", "auteur": "Client à Fontvieille" }
+  ],
+
+  "faq": [
+    { "q": "Le devis est-il vraiment gratuit ?", "r": "Oui, déplacement et devis sont gratuits dans notre zone. Le devis détaille matériaux, main-d'œuvre et délai." },
+    { "q": "Combien coûte une réfection de toiture ?", "r": "Cela dépend de la surface, de l'accès et de l'état de la charpente. Après la visite, vous recevez un prix ferme, sans fourchette." },
+    { "q": "Intervenez-vous en urgence ?", "r": "Oui pour une mise hors d'eau : appelez directement, une photo par WhatsApp nous aide à préparer le matériel." },
+    { "q": "Gardez-vous les anciennes tuiles ?", "r": "Quand elles sont saines, nous les réemployons en couvert pour garder l'aspect d'origine, surtout en centre ancien." }
+  ]
+}

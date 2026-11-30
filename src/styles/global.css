@@ -1,0 +1,36 @@
+/* Thème « artisan toiture » : terracotta (couleur du client, --terra), ardoise, zinc, jaune chantier pour l'action.
+   La couleur principale vient de la fiche client (champ "couleur"), injectée dans Layout.astro. */
+:root{color-scheme:light;--bg:#fff;--ink:#17202a;--soft:#4a5866;--line:#e3e6ea;--panel:#f6f3f0;--terra:#c4512a;--terra-d:color-mix(in srgb,var(--terra) 78%,#000);--zinc:#5f6f7c;--sun:#f5b700;--wa:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+h2{font-size:clamp(32px,4vw,46px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sub{color:var(--soft);margin-top:10px;max-width:40em}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.panel{background:var(--panel)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:8px;font:700 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn-appel{background:var(--sun);color:#17202a}
+.btn-appel:hover{background:#ffc928}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#178a49}
+.btn-ligne{border-color:currentColor;background:transparent;color:inherit}
+.maquette{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.prose{max-width:46em}
+.prose h2{font-size:30px;margin:32px 0 10px}
+.prose p,.prose ul{margin:0 0 12px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.split{grid-template-columns:1fr}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}

@@ -1,0 +1,23 @@
+---
+import type { Client } from '../lib/clients';
+interface Props { c: Client }
+const { c } = Astro.props;
+const items = [
+  ['Garantie décennale', `Attestation jointe à chaque devis, assureur ${c.legal.assureurDecennale}.`],
+  ['Prix ferme', 'Le montant du devis signé est celui de la facture, sauf travaux ajoutés à votre demande.'],
+  ['Chantier propre', 'Bâchage, tri des gravats et nettoyage des abords compris.'],
+  ['Entreprise identifiée', `SIRET ${c.legal.siret}${c.legal.rge ? ', certifiée RGE' : ''}.`],
+];
+---
+<section class="band">
+  <div class="wrap">
+    <h2>Ce qui vous protège</h2>
+    <div class="faits">{items.map(([t, d]) => <div><b>{t}</b><span>{d}</span></div>)}</div>
+  </div>
+</section>
+<style>
+  .faits{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:24px}
+  .faits div{border-top:3px solid var(--terra);padding-top:12px}
+  b{display:block;font:700 20px "Barlow Condensed",sans-serif}
+  span{color:var(--soft);font-size:15px}
+</style>

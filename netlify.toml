@@ -1,0 +1,16 @@
+# Site de démonstration (aperçus /demo/<slug>/ pour la prospection).
+# Pour le site d'un client : nouveau site Netlify sur ce même repo, avec la variable
+# d'environnement CLIENT=<slug> (Site configuration > Environment variables).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

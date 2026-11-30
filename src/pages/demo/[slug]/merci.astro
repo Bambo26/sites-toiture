@@ -1,0 +1,11 @@
+---
+// Aperçus de prospection : /demo/<slug>/ pour chaque fiche. Non générés quand on construit un site client (CLIENT défini).
+import { clients, modeClient } from '../../../lib/clients';
+import Vue from '../../../views/Merci.astro';
+export function getStaticPaths() {
+  if (modeClient) return [];
+  return clients.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<Vue c={c} base={`/demo/${c.slug}`} />

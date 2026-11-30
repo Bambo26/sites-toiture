@@ -1,0 +1,6 @@
+---
+// Site du client choisi par la variable CLIENT (par défaut : la démo atelier-veyrac).
+import { clientCourant } from '../lib/clients';
+import Vue from '../views/Confidentialite.astro';
+---
+<Vue c={clientCourant()} />

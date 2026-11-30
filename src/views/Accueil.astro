@@ -1,0 +1,34 @@
+---
+import type { Client } from '../lib/clients';
+import Layout from '../layouts/Layout.astro';
+import Entete from '../components/Entete.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Zones from '../components/Zones.astro';
+import Realisations from '../components/Realisations.astro';
+import Avis from '../components/Avis.astro';
+import Garanties from '../components/Garanties.astro';
+import Devis from '../components/Devis.astro';
+import Faq from '../components/Faq.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import BarreMobile from '../components/BarreMobile.astro';
+interface Props { c: Client; base?: string }
+const { c, base = '' } = Astro.props;
+const titre = `${c.activite} à ${c.ville} | ${c.nom}`;
+const description = `${c.nom}, ${c.metiers.toLowerCase()} à ${c.ville} : réfection de toiture, recherche de fuite, zinguerie. Devis gratuit, intervention autour de ${c.ville}. ${c.telAffiche}`;
+---
+<Layout c={c} titre={titre} description={description} base={base} jsonLd>
+  <Entete c={c} base={base} />
+  <main>
+    <Hero c={c} />
+    <Services c={c} />
+    <Zones c={c} />
+    <Realisations c={c} />
+    <Avis c={c} />
+    <Garanties c={c} />
+    <Devis c={c} base={base} />
+    <Faq c={c} />
+  </main>
+  <PiedDePage c={c} base={base} />
+  <BarreMobile c={c} />
+</Layout>

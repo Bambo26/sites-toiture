@@ -1,0 +1,20 @@
+{
+  "name": "sites-toiture",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "nouveau-client": "node scripts/nouveau-client.mjs",
+    "build-client": "node scripts/build-client.mjs",
+    "verifier": "node scripts/verifier-clients.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "astro": "^7.4.13"
+  }
+}

@@ -1,0 +1,31 @@
+---
+// Illustration d'en-tête : maison provençale en tuiles canal sous les Alpilles.
+// Remplacée automatiquement par la photo du client si "photoHero" est renseigné.
+import { tuiles } from './Tuiles';
+const fenetres = [340, 520, 700, 880];
+const cypres: [number, number, number][] = [[1180, 300, 40], [1215, 310, 30], [150, 300, 34]];
+const scene = `
+<path d="M0 260 C180 170 300 200 420 150 S700 120 820 175 S1120 110 1300 160 S1500 150 1600 190 V420 H0z" fill="#fff" opacity=".22"/>
+<path d="M0 300 C220 240 380 270 560 230 S900 240 1100 220 S1400 250 1600 235 V420 H0z" fill="#fff" opacity=".16"/>
+<circle cx="1340" cy="95" r="54" fill="#f5b700" opacity=".92"/>
+${cypres.map(([x, y, h]) => `<path d="M${x} ${y} q-14 -${h * 1.6} 0 -${h * 3.4} q14 ${h * 1.8} 0 ${h * 3.4}z" fill="#3f5a3a"/>`).join('')}
+<polygon points="260,250 1040,250 1040,420 260,420" fill="#efe3d3"/>
+<polygon points="260,250 1040,250 1040,268 260,268" fill="#d8c7b2"/>
+${fenetres.map((x) => `<rect x="${x}" y="300" width="70" height="96" rx="2" fill="#5f6f7c"/><rect x="${x + 6}" y="306" width="27" height="84" fill="#7c8d9a"/><rect x="${x + 37}" y="306" width="27" height="84" fill="#6b7c89"/>`).join('')}
+<clipPath id="toit"><polygon points="200,252 650,96 1100,252"/></clipPath>
+<polygon points="200,252 650,96 1100,252" fill="var(--terra-d)"/>
+<g clip-path="url(#toit)">${tuiles(200, 90, 900, 13, 34, 24)}</g>
+<polygon points="650,96 1100,252 1100,262 650,106" fill="#000" opacity=".12"/>
+<rect x="560" y="70" width="58" height="96" fill="#e3d4c1"/><rect x="552" y="62" width="74" height="14" fill="#c4b29c"/>
+<path class="fumee" d="M590 56 c-20 -20 10 -30 -6 -50" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".5"/>
+<rect x="1060" y="150" width="12" height="270" fill="#5f6f7c"/><rect x="1110" y="150" width="12" height="270" fill="#5f6f7c"/>
+${Array.from({ length: 10 }, (_, i) => `<rect x="1060" y="${170 + i * 26}" width="62" height="7" fill="#7c8d9a"/>`).join('')}
+<rect x="200" y="250" width="900" height="8" fill="#5f6f7c"/>
+<rect y="410" width="1600" height="10" fill="var(--terra-d)"/>`;
+---
+<svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={scene} />
+<style>
+  svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  :global(.fumee){animation:derive 9s ease-in-out infinite alternate}
+  @keyframes derive{from{transform:translateX(0)}to{transform:translateX(26px)}}
+</style>

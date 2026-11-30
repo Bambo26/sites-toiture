@@ -1,0 +1,90 @@
+---
+// Formulaire de devis.
+// Production : Netlify Forms (attribut data-netlify) — les demandes arrivent dans Netlify > Forms,
+// avec notification e-mail à configurer vers l'adresse du client. Pièces jointes : 8 Mo max au total.
+// Maquette : le formulaire n'envoie rien et affiche un message de démonstration.
+import type { Client } from '../lib/clients';
+import { telHref, waHref } from '../lib/clients';
+interface Props { c: Client; base: string }
+const { c, base } = Astro.props;
+const types = ['Fuite', 'Réfection', 'Gouttières', 'Isolation', 'Entretien', 'Autre'];
+const netlify = !c.maquette ? { 'data-netlify': 'true', 'netlify-honeypot': 'societe' } : {};
+---
+<section class="band devis" id="devis">
+  <div class="wrap split">
+    <div>
+      <h2>Votre devis en deux minutes</h2>
+      <p class="sub">Décrivez le problème, ajoutez une photo si vous pouvez. Nous rappelons sous 24 h ouvrées pour fixer la visite.</p>
+      <div class="direct">
+        <a class="btn btn-appel" href={telHref(c)}>Appeler le {c.telAffiche}</a>
+        <a class="btn btn-wa" href={waHref(c, 'Bonjour, voici une photo de ma toiture : ')}>Envoyer une photo sur WhatsApp</a>
+      </div>
+    </div>
+    <form name="devis" method="POST" action={`${base}/merci/`} enctype="multipart/form-data" data-maquette={c.maquette ? c.nom : undefined} {...netlify}>
+      <input type="hidden" name="form-name" value="devis" />
+      <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="societe" tabindex="-1" autocomplete="off" /></label></p>
+      <fieldset>
+        <legend>Type de travaux</legend>
+        <div class="choix">
+          {types.map((t, i) => <label><input type="radio" name="type" value={t} checked={i === 0} /><span>{t}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="deux">
+        <label>Nom<input name="nom" autocomplete="name" required /></label>
+        <label>Téléphone<input name="telephone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+      </div>
+      <label>Commune du chantier<input name="commune" list="communes" required /></label>
+      <datalist id="communes">{c.zones.map((z) => <option value={z} />)}</datalist>
+      <label>Ce que vous constatez<textarea name="message" placeholder="Ex. tache au plafond de la chambre après la pluie, tuiles déplacées après le mistral"></textarea></label>
+      <label>Photos (facultatif, 8 Mo max)<input name="photos" type="file" accept="image/*" multiple /></label>
+      <p class="rgpd">Vos coordonnées servent uniquement à vous recontacter pour ce devis. <a href={`${base}/confidentialite/`}>Confidentialité</a></p>
+      <button class="btn btn-appel" type="submit">Envoyer ma demande</button>
+      <p class="retour" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+<script>
+  // Maquette : n'envoie rien, affiche un message. Production : validation légère avant envoi Netlify.
+  const f = document.querySelector<HTMLFormElement>('form[name="devis"]');
+  f?.addEventListener('submit', (e) => {
+    const retour = f.querySelector<HTMLElement>('.retour')!;
+    const manquant = ['nom', 'telephone', 'commune'].find((n) => !(f.elements.namedItem(n) as HTMLInputElement).value.trim());
+    if (manquant) {
+      e.preventDefault();
+      retour.className = 'retour erreur';
+      retour.textContent = 'Merci d’indiquer votre nom, votre téléphone et la commune.';
+      retour.hidden = false;
+      (f.elements.namedItem(manquant) as HTMLInputElement).focus();
+      return;
+    }
+    if (f.dataset.maquette) {
+      e.preventDefault();
+      retour.className = 'retour';
+      retour.textContent = `Démonstration : sur le vrai site, ${f.dataset.maquette} reçoit cette demande par e-mail. Rien n’a été envoyé.`;
+      retour.hidden = false;
+    }
+  });
+</script>
+<style>
+  .devis{background:var(--zinc);color:#fff}
+  .split{align-items:stretch}
+  .sub{color:#e6ecf0}
+  .direct{display:grid;gap:12px;margin-top:24px;align-content:start}
+  form{background:var(--bg);color:var(--ink);border-radius:12px;padding:24px;display:grid;gap:14px}
+  fieldset{border:0;margin:0;padding:0}
+  legend{font-weight:600;font-size:15px;margin-bottom:8px}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:grid;gap:6px;font-weight:600;font-size:15px}
+  input,textarea{font:16px Barlow,sans-serif;padding:12px;border:1.5px solid #c9ced4;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+  textarea{min-height:96px;resize:vertical}
+  .choix{display:flex;flex-wrap:wrap;gap:8px}
+  .choix label{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;border:1.5px solid #c9ced4;border-radius:999px;cursor:pointer}
+  .choix input{position:absolute;opacity:0;width:1px;height:1px}
+  .choix label:has(input:checked){border-color:var(--terra);background:color-mix(in srgb,var(--terra) 10%,#fff);color:var(--terra-d)}
+  .choix label:has(input:focus-visible){outline:3px solid var(--sun)}
+  .piege{position:absolute;left:-9999px}
+  .rgpd{font-size:13px;color:var(--soft)}
+  .retour{background:#e6f4ec;border:1.5px solid var(--wa);border-radius:8px;padding:14px;font-weight:600}
+  .retour.erreur{background:#fbece7;border-color:var(--terra)}
+  @media(max-width:720px){.deux{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,34 @@
+---
+import type { Client } from '../lib/clients';
+import { telHref } from '../lib/clients';
+import Pictos from './Pictos.astro';
+interface Props { c: Client; base: string }
+const { c, base } = Astro.props;
+const liens = [['#services', 'Services'], ['#zones', 'Zones'], ['#realisations', 'Réalisations'], ['#avis', 'Avis'], ['#devis', 'Devis']];
+---
+<nav>
+  <div class="wrap">
+    <a class="marque" href={`${base}/`}>
+      {c.logo
+        ? <img src={c.logo} alt="" width="42" height="42" />
+        : <span class="logo">{c.initiales}</span>}
+      <span><b>{c.nom}</b><small>{c.activite} à {c.ville}</small></span>
+    </a>
+    <div class="liens">{liens.map(([h, t]) => <a href={`${base}/${h}`}>{t}</a>)}</div>
+    <a class="btn btn-appel tel" href={telHref(c)}><Pictos nom="tel" />{c.telAffiche}</a>
+  </div>
+</nav>
+<style>
+  nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+  .marque{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+  .marque img{width:42px;height:42px;object-fit:contain}
+  .logo{width:42px;height:42px;border-radius:8px;background:var(--terra);color:#fff;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif}
+  b{font:800 22px/1 "Barlow Condensed",sans-serif}
+  small{display:block;color:var(--soft);font-size:13px}
+  .liens{display:flex;gap:18px;font-weight:600;font-size:15px}
+  .liens a{text-decoration:none;padding:10px 0}
+  .liens a:hover{color:var(--terra)}
+  @media(max-width:900px){.liens{display:none}}
+  @media(max-width:720px){.tel{display:none}}
+</style>

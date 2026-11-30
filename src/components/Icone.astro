@@ -1,0 +1,16 @@
+---
+// Icônes au trait (24×24). Ajouter une entrée ici pour une nouvelle icône de service.
+interface Props { nom: string; class?: string }
+const chemins: Record<string, string> = {
+  toit: '<path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/>',
+  goutte: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  urgence: '<path d="M12 3 2 21h20z"/><path d="M12 10v5"/><path d="M12 18h.01"/>',
+  gouttiere: '<path d="M3 6h18v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M17 13v8"/>',
+  isolation: '<path d="M3 20h18"/><path d="M5 20c0-4 2-6 2-9s-2-3-2-6"/><path d="M12 20c0-4 2-6 2-9s-2-3-2-6"/><path d="M19 20c0-4-2-6-2-9s2-3 2-6"/>',
+  mousse: '<path d="M4 20c4-1 6-5 6-10"/><path d="M10 10c4 0 8 2 10 6"/><path d="M10 10C8 6 9 4 12 3"/>',
+  charpente: '<path d="M2 20 12 4l10 16"/><path d="M6 14h12"/><path d="M12 4v16"/>',
+  velux: '<rect x="5" y="4" width="14" height="16" rx="1"/><path d="M5 12h14"/><path d="M12 4v16"/>',
+};
+const { nom, class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={chemins[nom] ?? chemins.toit} />

@@ -1,0 +1,13 @@
+---
+import type { Client } from '../lib/clients';
+import Layout from '../layouts/Layout.astro';
+import Entete from '../components/Entete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+interface Props { c: Client; base?: string; titre: string; description: string }
+const { c, base = '', titre, description } = Astro.props;
+---
+<Layout c={c} titre={`${titre} | ${c.nom}`} description={description} base={base}>
+  <Entete c={c} base={base} />
+  <main class="band"><div class="wrap prose"><h1>{titre}</h1><slot /></div></main>
+  <PiedDePage c={c} base={base} />
+</Layout>
