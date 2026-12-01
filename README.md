@@ -1,7 +1,5 @@
-# Démos de prospection
+# Maquettes clients
 
-Pages statiques servies par GitHub Pages (branche `demos`), séparées du projet Astro (`main`). Toutes en noindex.
+Une maquette par dossier, servie par GitHub Pages (branche `demos`), séparée du projet Astro (`main`). Toutes en noindex.
 
-- `index.html` : générateur de liens
-- `couvreur.html` : modèle générique (personnalisable par ?n=&v=&t=)
-- `gougou.html` : démo Charpente Couverture Gougou
+- `gougou/` : Charpente Couverture Gougou
